@@ -1,0 +1,15 @@
+{
+	admin off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+	# /dotrelay/support と /dotrelay/support/ の両方で index.html を返す
+	try_files {path} {path}/index.html
+	file_server
+}
